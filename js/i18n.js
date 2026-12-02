@@ -100,6 +100,7 @@ const translations = {
     demo_phone_hint: "Monte la luminosité au maximum · Touche l'écran pour revenir au plan",
 
     // Tifo show (Arena Light Show + Fan Phone Experience)
+    tt_section_title: "Démo interactive : Arena Light Show & Fan Phone Experience",
     tt_intro: "Cette simulation illustre le concept lumineux proposé pour le concert : des milliers de téléphones, quatre grandes zones carrées au centre de l'arena et les gradins, coordonnés en rose et blanc sur une même timeline.",
     tt_honesty: "Simulation locale de présentation : aucun téléphone de spectateur réel n'est synchronisé ici. Les couleurs et les temps sont calculés dans ce navigateur.",
     tt_classic: "aperçu classique des 4 zones",
@@ -356,6 +357,7 @@ const translations = {
     demo_map_poster: "Together, Together fan project visual",
     demo_phone_hint: "Turn brightness all the way up · Tap the screen to return to the map",
 
+    tt_section_title: "Interactive demo: Arena Light Show & Fan Phone Experience",
     tt_intro: "This simulation illustrates the light concept proposed for the concert: thousands of phones, four large square zones in the centre of the arena and the stands, coordinated in pink and white on one shared timeline.",
     tt_honesty: "Local presentation simulation: no real spectator phone is synchronized here. Colours and timings are computed in this browser.",
     tt_classic: "classic 4-zone preview",
