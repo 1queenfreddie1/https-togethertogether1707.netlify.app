@@ -1,0 +1,191 @@
+/* Simulateur interactif et espace organisation (repris du site précédent) */
+/* Form inputs */
+.form-input {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  transition: all 0.2s;
+}
+
+.form-input:focus {
+  outline: none;
+  border-color: #ff2d95;
+  box-shadow: 0 0 0 3px rgba(255, 45, 149, 0.2);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+/* Buttons */
+.btn-primary {
+  background: linear-gradient(135deg, #ff2d95, #c084fc);
+  transition: all 0.3s;
+}
+
+.btn-primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 25px rgba(255, 45, 149, 0.4);
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+}
+
+.btn-primary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Card glass effect */
+.glass {
+  background: rgba(26, 10, 46, 0.7);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* Admin table */
+.admin-table th {
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-size: 0.7rem;
+  color: rgba(255,255,255,0.5);
+}
+
+.admin-table td {
+  font-size: 0.875rem;
+}
+
+/* ========== Tifo show: Arena Light Show + Fan Phone Experience ========== */
+.tt-show { --tt-pink: #ff2d95; --tt-soft: #ff6bcb; }
+
+.tt-tabs {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 6px;
+  padding: 5px; margin: 0 auto 14px; max-width: 520px;
+  border-radius: 999px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08);
+}
+.tt-tab {
+  padding: 10px 12px; border-radius: 999px; font-size: 0.85rem; font-weight: 600;
+  color: rgba(255,255,255,0.6); transition: all 0.25s; white-space: nowrap;
+}
+.tt-tab:hover { color: #fff; }
+.tt-tab.on { background: linear-gradient(135deg, #ff2d95, #c084fc); color: #fff; box-shadow: 0 6px 22px rgba(255,45,149,0.35); }
+@media (max-width: 400px) { .tt-tab { font-size: 0.75rem; padding: 9px 6px; } }
+
+/* Arena canvas */
+.tt-stage-wrap {
+  position: relative; border-radius: 22px; overflow: hidden;
+  background: #07030d; border: 1px solid rgba(255,255,255,0.08);
+  box-shadow: 0 30px 80px rgba(0,0,0,0.55), 0 0 60px rgba(255,45,149,0.08);
+}
+.tt-canvas { display: block; width: 100%; aspect-ratio: 16 / 9; touch-action: manipulation; }
+@media (max-width: 640px) { .tt-canvas { aspect-ratio: 4 / 3.4; } }
+.tt-stage-wrap:fullscreen { border-radius: 0; display: flex; align-items: center; }
+.tt-stage-wrap:fullscreen .tt-canvas { height: 100%; aspect-ratio: auto; }
+.tt-stage-wrap.tt-pseudo-fs { position: fixed; inset: 0; z-index: 100; border-radius: 0; }
+.tt-stage-wrap.tt-pseudo-fs .tt-canvas { height: 100%; aspect-ratio: auto; }
+
+.tt-overlay-top {
+  position: absolute; top: 10px; left: 10px; right: 10px;
+  display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; pointer-events: none;
+}
+.tt-overlay-top > * { pointer-events: auto; }
+.tt-views {
+  display: flex; gap: 3px; padding: 3px; border-radius: 999px;
+  background: rgba(13,6,24,0.6); backdrop-filter: blur(8px); border: 1px solid rgba(255,255,255,0.1);
+}
+.tt-views button { font-size: 0.72rem; padding: 5px 10px; white-space: nowrap; border-radius: 999px; color: rgba(255,255,255,0.6); transition: all 0.2s; }
+.tt-views button.on { background: rgba(255,45,149,0.25); color: #fff; }
+@media (max-width: 480px) { .tt-views button { font-size: 0.62rem; padding: 4px 6px; } .tt-icon-btn { width: 26px; height: 26px; } }
+.tt-icon-btn {
+  width: 30px; height: 30px; border-radius: 999px; font-size: 0.75rem; color: rgba(255,255,255,0.75);
+  background: rgba(13,6,24,0.6); backdrop-filter: blur(8px); border: 1px solid rgba(255,255,255,0.1);
+}
+.tt-icon-btn:hover { border-color: #ff2d95; color: #fff; }
+.tt-overlay-bottom { position: absolute; left: 0; right: 0; bottom: 12px; text-align: center; pointer-events: none; padding: 0 12px; }
+.tt-now-label {
+  display: inline-block; font-family: "Playfair Display", serif; font-size: clamp(0.9rem, 2.4vw, 1.35rem);
+  color: #fff; text-shadow: 0 0 18px rgba(255,45,149,0.7), 0 2px 6px rgba(0,0,0,0.8);
+}
+.tt-now-step { font-family: Inter, sans-serif; font-size: 0.65em; letter-spacing: 0.15em; color: rgba(255,255,255,0.5); margin-right: 6px; }
+
+/* Shared player */
+.tt-player { border-radius: 20px; padding: 14px 16px; margin-top: 14px; }
+.tt-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.tt-play {
+  display: inline-flex; align-items: center; gap: 8px; padding: 9px 20px; border-radius: 999px;
+  font-weight: 600; font-size: 0.9rem; background: linear-gradient(135deg, #ff2d95, #c084fc); transition: all 0.25s;
+}
+.tt-play:hover { box-shadow: 0 8px 25px rgba(255,45,149,0.4); transform: translateY(-1px); }
+.tt-ctrl {
+  display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 999px; font-size: 0.82rem;
+  border: 1px solid rgba(255,255,255,0.15); color: rgba(255,255,255,0.8); transition: all 0.2s;
+}
+.tt-ctrl:hover { border-color: #ff2d95; background: rgba(255,45,149,0.1); }
+.tt-time { margin-left: auto; font-variant-numeric: tabular-nums; font-size: 0.8rem; color: rgba(255,255,255,0.55); }
+
+.tt-timeline { position: relative; height: 30px; margin: 12px 6px 4px; cursor: pointer; touch-action: none; }
+.tt-track { position: absolute; left: 0; right: 0; top: 13px; height: 4px; border-radius: 4px; background: rgba(255,255,255,0.1); overflow: hidden; }
+.tt-fill { height: 100%; width: 0; background: linear-gradient(90deg, #ff2d95, #ff6bcb, #fff); }
+.tt-head {
+  position: absolute; top: 8px; width: 14px; height: 14px; margin-left: -7px; border-radius: 50%;
+  background: #fff; box-shadow: 0 0 12px #ff2d95; pointer-events: none;
+}
+.tt-cue {
+  position: absolute; top: 10px; width: 10px; height: 10px; margin-left: -5px; border-radius: 50%;
+  background: #2d1b4e; border: 2px solid rgba(255,107,203,0.6); pointer-events: none;
+}
+.tt-cue.on { background: #ff2d95; border-color: #ffd1ea; }
+
+.tt-chips { display: flex; gap: 6px; overflow-x: auto; padding: 6px 2px 4px; scrollbar-width: none; scroll-snap-type: x proximity; }
+.tt-chips::-webkit-scrollbar { display: none; }
+.tt-chip {
+  flex: 0 0 auto; scroll-snap-align: center; font-size: 0.75rem; padding: 6px 12px; border-radius: 999px;
+  color: rgba(255,255,255,0.6); background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); transition: all 0.25s;
+}
+.tt-chip:hover { color: #fff; border-color: rgba(255,107,203,0.5); }
+.tt-chip.past { color: rgba(255,255,255,0.75); }
+.tt-chip.on { color: #fff; background: rgba(255,45,149,0.2); border-color: #ff2d95; box-shadow: 0 0 16px rgba(255,45,149,0.25); }
+.tt-chip-time { font-variant-numeric: tabular-nums; color: #ff6bcb; margin-right: 6px; font-weight: 600; }
+
+.tt-audio { margin-top: 10px; padding-top: 12px; border-top: 1px solid rgba(255,255,255,0.07); }
+.tt-audio-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.tt-seg { display: inline-flex; gap: 2px; padding: 3px; border-radius: 999px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); flex-wrap: wrap; }
+.tt-seg button { font-size: 0.72rem; padding: 5px 10px; border-radius: 999px; color: rgba(255,255,255,0.6); transition: all 0.2s; }
+.tt-seg button.on { background: rgba(255,45,149,0.25); color: #fff; }
+.tt-mute { display: inline-flex; align-items: center; gap: 6px; font-size: 0.78rem; color: rgba(255,255,255,0.65); cursor: pointer; }
+.tt-file-row { margin-top: 10px; }
+.tt-small-title { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.14em; color: rgba(255,255,255,0.45); margin-bottom: 8px; }
+
+/* Fan Phone Experience */
+.tt-phone-layout { display: grid; grid-template-columns: 1fr; gap: 20px; }
+@media (min-width: 768px) { .tt-phone-layout { grid-template-columns: minmax(280px, 1fr) 1.2fr; align-items: center; } }
+.tt-phone-col { display: flex; flex-direction: column; align-items: center; }
+.tt-zones { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-bottom: 18px; }
+.tt-zone {
+  font-size: 0.75rem; font-weight: 600; letter-spacing: 0.06em; padding: 6px 12px; border-radius: 999px;
+  color: rgba(255,255,255,0.65); border: 1px solid rgba(255,255,255,0.12); transition: all 0.2s;
+}
+.tt-zone.on { color: #fff; border-color: #ff2d95; background: rgba(255,45,149,0.18); }
+.tt-phone {
+  position: relative; width: 220px; height: 440px; border-radius: 38px; padding: 10px;
+  background: linear-gradient(145deg, #2a2233, #0b0710); border: 1px solid rgba(255,255,255,0.12);
+  transition: box-shadow 0.15s linear;
+}
+@media (max-width: 400px) { .tt-phone { width: 190px; height: 380px; } }
+.tt-phone-notch { position: absolute; top: 18px; left: 50%; transform: translateX(-50%); width: 64px; height: 18px; border-radius: 12px; background: #000; z-index: 2; }
+.tt-phone-screen {
+  position: relative; height: 100%; border-radius: 30px; overflow: hidden; background: #050208;
+  display: flex; flex-direction: column; justify-content: space-between; padding: 44px 16px 18px; text-align: center;
+}
+.tt-phone-ui p { margin: 0; }
+.tt-phone-brand { font-family: "Playfair Display", serif; font-size: 0.85rem; opacity: 0.75; }
+.tt-phone-zone { font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase; opacity: 0.6; margin-top: 4px !important; }
+.tt-phone-color { font-family: "Playfair Display", serif; font-size: 1.6rem; font-weight: 700; margin-top: 70px !important; line-height: 1.15; }
+.tt-phone-cue { font-size: 0.75rem; opacity: 0.75; margin-top: 10px !important; }
+.tt-phone-next { font-size: 0.68rem; opacity: 0.55; margin-top: 6px !important; font-variant-numeric: tabular-nums; }
+.tt-phone-hint { font-size: 0.6rem; opacity: 0.5; }
+@media (max-width: 400px) { .tt-phone-color { margin-top: 50px !important; font-size: 1.35rem; } }
+
+.tt-minis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.tt-mini { display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 0.62rem; color: rgba(255,255,255,0.55); text-align: center; }
+.tt-mini-phone { width: 100%; max-width: 64px; aspect-ratio: 1 / 2; border-radius: 12px; padding: 3px; background: #1a1420; border: 1px solid rgba(255,255,255,0.1); }
+.tt-mini-screen { width: 100%; height: 100%; border-radius: 9px; background: #050208; }
